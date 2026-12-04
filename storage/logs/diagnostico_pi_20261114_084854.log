@@ -1,0 +1,385 @@
+============================================================
+Diagnóstico do Raspberry Pi - sáb 14 nov 2026 08:48:54 -03
+============================================================
+[1/9] Sistema: uname + data
+Linux servertecnico 6.18.60+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.60-1+rpt1 (2026-11-03) aarch64 GNU/Linux
+---
+sáb 14 nov 2026 08:48:54 -03
+[2/9] Memória e swap
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:          3,7Gi       1,6Gi       964Mi        55Mi       1,4Gi       2,1Gi
+Swap:          2,0Gi          0B       2,0Gi
+---
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition   2G   0B  100
+---
+MemTotal:        3880584 kB
+MemAvailable:    2253532 kB
+SwapTotal:       2097148 kB
+SwapFree:        2097148 kB
+[3/9] Containers em execução
+NAMES               STATUS                  PORTS
+servidor_apache     Up 17 hours (healthy)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+painel_phpmyadmin   Up 17 hours             127.0.0.1:8080->80/tcp
+banco_mysql         Up 17 hours (healthy)   0.0.0.0:3306->3306/tcp, 33060/tcp
+portainer           Up 17 hours             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp, 0.0.0.0:9443->9443/tcp, [::]:9443->9443/tcp, 9000/tcp
+---
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+bdfa69d42a2f   servidor_apache     0.00%     69.89MiB / 512MiB     13.65%    5.99MB / 7.53MB   42MB / 32.8kB     11
+be3708a284b5   painel_phpmyadmin   0.00%     45.78MiB / 256MiB     17.88%    11.4kB / 126B     38.9MB / 4.1kB    6
+bbddc48e6a09   banco_mysql         0.36%     445.2MiB / 640MiB     69.56%    2.49MB / 4.55MB   89.3MB / 128MB    39
+6a275f6258f6   portainer           0.00%     86.65MiB / 3.701GiB   2.29%     10.6kB / 126B     73.4MB / 12.6MB   7
+[4/9] Processos do host por memória
+    PID    PPID COMMAND         %CPU %MEM   RSS
+   1632    1548 mysqld           0.6 11.1 433548
+ 385325  385282 MainThread      17.3 10.8 419388
+ 385390  385342 MainThread       8.4  5.0 195084
+ 385282  385278 MainThread      13.0  3.7 144756
+   1069       1 dockerd          0.7  2.8 111076
+ 385439  385390 copilot-runtime  1.0  2.7 105912
+ 385342  385337 MainThread       2.9  2.5 98364
+   1629    1533 portainer        0.0  2.0 79768
+ 385307  385282 MainThread       1.4  2.0 78396
+    937       1 containerd       0.6  1.6 64408
+ 385341  385282 MainThread       0.3  1.4 57368
+    928       1 tailscaled       0.2  1.1 45752
+    941       1 anydesk          0.0  0.8 34708
+   1649    1547 apache2          0.0  0.7 28896
+   1638    1532 apache2          0.0  0.7 28124
+   1123    1095 wireplumber      0.0  0.7 28112
+   2021    1638 apache2          0.0  0.6 27116
+ 364422    1638 apache2          0.0  0.6 27100
+   2024    1638 apache2          0.0  0.5 23268
+    773       1 NetworkManager   0.0  0.5 21092
+   2023    1638 apache2          0.0  0.5 20560
+   3820    1638 apache2          0.0  0.5 20464
+ 385171  385153 code-69047191fc  2.0  0.5 20440
+   2026    1638 apache2          0.0  0.5 20348
+   2443    1638 apache2          0.0  0.5 20112
+   3818    1638 apache2          0.0  0.5 20068
+ 154344    1638 apache2          0.0  0.5 20052
+ 365175    1638 apache2          0.0  0.5 19708
+ 153648       1 code-dcd3ad6e36  0.0  0.4 18240
+[5/9] Verificação do kernel (OOM / killed process)
+[sex nov 13 15:58:05 2026] Reserved memory: created CMA memory pool at 0x000000000dc00000, size 512 MiB
+[sex nov 13 15:58:05 2026] Early memory node ranges
+[sex nov 13 15:58:05 2026] Kernel command line: coherent_pool=1M 8250.nr_uarts=0 snd_bcm2835.enable_headphones=0 cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32 snd_bcm2835.enable_headphones=1 snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  numa=fake=1 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=98:FE:54:35:0F:2E vc_mem.mem_base=0x3ec00000 vc_mem.mem_size=0x40000000  console=ttyS0,115200 console=tty1 root=PARTUUID=c38eaf9a-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles cfg80211.ieee80211_regdom=BR cgroup_enable=memory cgroup_memory=1 swapaccount=1
+[sex nov 13 15:58:05 2026] cgroup: Disabling memory control group subsystem
+[sex nov 13 15:58:05 2026] cgroup: Enabling memory control group subsystem
+[sex nov 13 15:58:05 2026] Unknown kernel command line parameters "splash cgroup_memory=1", will be passed to user space.
+[sex nov 13 15:58:05 2026] Memory: 3330516K/4050944K available (15168K kernel code, 2450K rwdata, 5184K rodata, 2048K init, 505K bss, 190524K reserved, 524288K cma-reserved)
+[sex nov 13 15:58:05 2026] Freeing initrd memory: 18116K
+[sex nov 13 15:58:06 2026] Freeing unused kernel memory: 2048K
+[sex nov 13 15:58:06 2026]     cgroup_memory=1
+[sex nov 13 15:58:08 2026] zram_generator::config[238]: zram0: system has too much memory (3789MB), limit is 0MB, ignoring.
+[sex nov 13 15:58:11 2026] bcm2835_vc_sm_cma_probe: Videocore shared memory driver
+---
+[6/9] Logs recentes do Docker
+===== servidor_apache =====
+172.18.0.1 - - [14/Nov/2026:08:46:44 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:46:47 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:46:50 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+127.0.0.1 - - [14/Nov/2026:08:46:52 -0300] "GET / HTTP/1.1" 302 489 "-" "curl/8.14.1"
+172.18.0.1 - - [14/Nov/2026:08:46:53 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:46:56 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+[Sat Nov 14 08:46:56.985789 2026] [authz_core:error] [pid 28:tid 28] [client 172.18.0.1:40538] AH01630: client denied by server configuration: /var/www/html/public/server-status
+172.18.0.1 - - [14/Nov/2026:08:46:56 -0300] "GET /server-status?auto HTTP/1.1" 403 587 "-" "curl/8.14.1"
+172.18.0.1 - - [14/Nov/2026:08:46:59 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:02 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:05 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:08 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:11 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:14 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:17 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:20 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+127.0.0.1 - - [14/Nov/2026:08:47:22 -0300] "GET / HTTP/1.1" 302 489 "-" "curl/8.14.1"
+172.18.0.1 - - [14/Nov/2026:08:47:23 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:26 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:29 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:32 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:35 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:38 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:41 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:44 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:47 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:50 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2861 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+192.168.1.100 - - [14/Nov/2026:08:47:51 -0300] "POST /index.php?r=api-rfid HTTP/1.1" 200 549 "-" "ESP32HTTPClient"
+127.0.0.1 - - [14/Nov/2026:08:47:52 -0300] "GET / HTTP/1.1" 302 489 "-" "curl/8.14.1"
+172.18.0.1 - - [14/Nov/2026:08:47:53 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2858 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:47:56 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2858 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+[Sat Nov 14 08:47:58.125738 2026] [authz_core:error] [pid 207:tid 207] [client 172.18.0.1:58234] AH01630: client denied by server configuration: /var/www/html/public/server-status
+172.18.0.1 - - [14/Nov/2026:08:47:58 -0300] "GET /server-status?auto HTTP/1.1" 403 587 "-" "curl/8.14.1"
+172.18.0.1 - - [14/Nov/2026:08:47:59 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2858 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:02 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:05 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:08 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:11 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:14 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:17 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:20 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+127.0.0.1 - - [14/Nov/2026:08:48:22 -0300] "GET / HTTP/1.1" 302 489 "-" "curl/8.14.1"
+172.18.0.1 - - [14/Nov/2026:08:48:23 -0300] "GET /index.php?r=rfid-ajax HTTP/1.1" 200 2859 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:24 -0300] "GET /index.php?r=notas HTTP/1.1" 200 4853 "http://servertecnico.local/index.php?r=rfid" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:24 -0300] "GET /assets/css/responsivo.css HTTP/1.1" 302 460 "http://servertecnico.local/index.php?r=notas" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:24 -0300] "GET /assets/css/index.php?r=dashboard HTTP/1.1" 200 4218 "http://servertecnico.local/index.php?r=notas" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:31 -0300] "GET /index.php?r=nota-pdf&id=9 HTTP/1.1" 200 27044 "http://servertecnico.local/index.php?r=notas" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:32 -0300] "GET /favicon.ico HTTP/1.1" 302 460 "http://servertecnico.local/index.php?r=nota-pdf&id=9" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+172.18.0.1 - - [14/Nov/2026:08:48:32 -0300] "GET /index.php?r=dashboard HTTP/1.1" 200 4218 "http://servertecnico.local/index.php?r=nota-pdf&id=9" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+127.0.0.1 - - [14/Nov/2026:08:48:53 -0300] "GET / HTTP/1.1" 302 489 "-" "curl/8.14.1"
+
+===== painel_phpmyadmin =====
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Wed Nov 11 09:02:12.249402 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Wed Nov 11 09:02:12.250320 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Wed Nov 11 09:10:29.371139 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Wed Nov 11 09:10:29.372869 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Wed Nov 11 21:57:29.614107 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Wed Nov 11 21:58:51.155462 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Wed Nov 11 21:58:51.156299 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Thu Nov 12 06:24:35.350305 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Nov 12 06:25:05.784797 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Thu Nov 12 06:25:05.785170 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Thu Nov 12 10:26:10.885226 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Nov 12 10:26:46.137025 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Thu Nov 12 10:26:46.137173 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Thu Nov 12 14:26:46.974559 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Nov 12 14:27:17.174483 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Thu Nov 12 14:27:17.175141 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Nov 12 15:33:03.934791 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Thu Nov 12 15:33:03.936306 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Thu Nov 12 21:53:54.275556 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Thu Nov 12 21:53:54.275701 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Nov 13 11:19:04.512223 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Fri Nov 13 11:19:04.512368 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Fri Nov 13 11:22:19.649849 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Nov 13 11:23:00.746203 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Fri Nov 13 11:23:00.746357 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+[Fri Nov 13 15:57:40.508335 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00170: caught SIGWINCH, shutting down gracefully
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.2. Set the 'ServerName' directive globally to suppress this message
+[Fri Nov 13 15:58:09.324655 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.68 (Debian) PHP/8.3.33 configured -- resuming normal operations
+[Fri Nov 13 15:58:09.325076 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+
+===== banco_mysql =====
+2026-11-13T00:53:58.531577Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-13T00:53:58.531670Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-13T00:53:58.543155Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-11-13T00:53:58.646353Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-11-13T00:53:58.646676Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-11-13 11:18:59-03:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-11-13 11:19:03-03:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-11-13 11:19:04-03:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-11-13T14:19:05.297724Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-11-13T14:19:05.302747Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+2026-11-13T14:19:05.358230Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-13T14:19:07.520286Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-13T14:19:08.114889Z 0 [System] [MY-010229] [Server] Starting XA crash recovery...
+2026-11-13T14:19:08.147391Z 0 [System] [MY-010232] [Server] XA crash recovery finished.
+2026-11-13T14:19:08.273141Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-13T14:19:08.273242Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-13T14:19:08.284439Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-11-13T14:19:08.381333Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-11-13T14:19:08.381684Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-11-13T14:22:19.633206Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 8.0.46).
+2026-11-13T14:22:21.007809Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
+2026-11-13 11:22:55-03:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-11-13 11:23:00-03:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-11-13 11:23:00-03:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-11-13T14:23:01.668958Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-11-13T14:23:01.674733Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+2026-11-13T14:23:01.726600Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-13T14:23:04.053179Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-13T14:23:04.889440Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-13T14:23:04.889537Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-13T14:23:04.897314Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-11-13T14:23:05.005275Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-11-13T14:23:05.005583Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-11-13T18:57:40.461343Z 0 [System] [MY-013172] [Server] Received SHUTDOWN from user <via user signal>. Shutting down mysqld (Version: 8.0.46).
+2026-11-13T18:57:41.504448Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
+2026-11-13 15:58:04-03:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-11-13 15:58:08-03:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-11-13 15:58:09-03:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-11-13T18:58:10.242802Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-11-13T18:58:10.248331Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+2026-11-13T18:58:10.294767Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-13T18:58:12.202095Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-13T18:58:12.922588Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-13T18:58:12.922699Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-13T18:58:12.933204Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-11-13T18:58:13.033553Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-11-13T18:58:13.033869Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+
+===== portainer =====
+2026/11/12 18:33:04 server: Fingerprint yjCJtfrRkDrZHT9s5KHZAg2+ggCaMfrJ2YqCzcT4Mmc=
+2026/11/12 18:33:04 server: Listening on http://0.0.0.0:8000
+[90m2026/11/12 06:33PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/datastore/postinit/migrate_post_init.go:114[0m[36m >[0m Executing post init migration for environment 3 |
+[90m2026/11/12 06:33PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:678[0m[36m >[0m starting Portainer | [36mbuild_number=[0m29 [36mgo_version=[0mgo1.25.11 [36mimage_tag=[0m2.39.5-linux-arm64 [36mnodejs_version=[0mv22.23.1 [36mpnpm_version=[0m10.27.0 [36mversion=[0m2.39.5 [36mwebpack_version=[0m5.105.0
+[90m2026/11/12 06:33PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:371[0m[36m >[0m starting HTTPS server | [36mbind_address=[0m:9443
+[90m2026/11/12 06:33PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:355[0m[36m >[0m starting HTTP server | [36mbind_address=[0m:9000
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:358[0m[36m >[0m encryption key file not present | [36mfilename=[0m/run/secrets/portainer
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:398[0m[36m >[0m proceeding without encryption key |
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/database/boltdb/db.go:137[0m[36m >[0m loading PortainerDB | [36mfilename=[0mportainer.db
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/chisel/service.go:200[0m[36m >[0m found Chisel private key file on disk | [36mprivate-key=[0m/data/chisel/private-key.pem
+2026/11/13 00:53:54 server: Reverse tunnelling enabled
+2026/11/13 00:53:54 server: Fingerprint yjCJtfrRkDrZHT9s5KHZAg2+ggCaMfrJ2YqCzcT4Mmc=
+2026/11/13 00:53:54 server: Listening on http://0.0.0.0:8000
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/datastore/postinit/migrate_post_init.go:114[0m[36m >[0m Executing post init migration for environment 3 |
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:678[0m[36m >[0m starting Portainer | [36mbuild_number=[0m29 [36mgo_version=[0mgo1.25.11 [36mimage_tag=[0m2.39.5-linux-arm64 [36mnodejs_version=[0mv22.23.1 [36mpnpm_version=[0m10.27.0 [36mversion=[0m2.39.5 [36mwebpack_version=[0m5.105.0
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:371[0m[36m >[0m starting HTTPS server | [36mbind_address=[0m:9443
+[90m2026/11/13 12:53AM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:355[0m[36m >[0m starting HTTP server | [36mbind_address=[0m:9000
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:358[0m[36m >[0m encryption key file not present | [36mfilename=[0m/run/secrets/portainer
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:398[0m[36m >[0m proceeding without encryption key |
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/database/boltdb/db.go:137[0m[36m >[0m loading PortainerDB | [36mfilename=[0mportainer.db
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/chisel/service.go:200[0m[36m >[0m found Chisel private key file on disk | [36mprivate-key=[0m/data/chisel/private-key.pem
+2026/11/13 14:19:04 server: Reverse tunnelling enabled
+2026/11/13 14:19:04 server: Fingerprint yjCJtfrRkDrZHT9s5KHZAg2+ggCaMfrJ2YqCzcT4Mmc=
+2026/11/13 14:19:04 server: Listening on http://0.0.0.0:8000
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/datastore/postinit/migrate_post_init.go:114[0m[36m >[0m Executing post init migration for environment 3 |
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:678[0m[36m >[0m starting Portainer | [36mbuild_number=[0m29 [36mgo_version=[0mgo1.25.11 [36mimage_tag=[0m2.39.5-linux-arm64 [36mnodejs_version=[0mv22.23.1 [36mpnpm_version=[0m10.27.0 [36mversion=[0m2.39.5 [36mwebpack_version=[0m5.105.0
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:371[0m[36m >[0m starting HTTPS server | [36mbind_address=[0m:9443
+[90m2026/11/13 02:19PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:355[0m[36m >[0m starting HTTP server | [36mbind_address=[0m:9000
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:358[0m[36m >[0m encryption key file not present | [36mfilename=[0m/run/secrets/portainer
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:398[0m[36m >[0m proceeding without encryption key |
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/database/boltdb/db.go:137[0m[36m >[0m loading PortainerDB | [36mfilename=[0mportainer.db
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/chisel/service.go:200[0m[36m >[0m found Chisel private key file on disk | [36mprivate-key=[0m/data/chisel/private-key.pem
+2026/11/13 14:23:01 server: Reverse tunnelling enabled
+2026/11/13 14:23:01 server: Fingerprint yjCJtfrRkDrZHT9s5KHZAg2+ggCaMfrJ2YqCzcT4Mmc=
+2026/11/13 14:23:01 server: Listening on http://0.0.0.0:8000
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/datastore/postinit/migrate_post_init.go:114[0m[36m >[0m Executing post init migration for environment 3 |
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:678[0m[36m >[0m starting Portainer | [36mbuild_number=[0m29 [36mgo_version=[0mgo1.25.11 [36mimage_tag=[0m2.39.5-linux-arm64 [36mnodejs_version=[0mv22.23.1 [36mpnpm_version=[0m10.27.0 [36mversion=[0m2.39.5 [36mwebpack_version=[0m5.105.0
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:371[0m[36m >[0m starting HTTPS server | [36mbind_address=[0m:9443
+[90m2026/11/13 02:23PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:355[0m[36m >[0m starting HTTP server | [36mbind_address=[0m:9000
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:358[0m[36m >[0m encryption key file not present | [36mfilename=[0m/run/secrets/portainer
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:398[0m[36m >[0m proceeding without encryption key |
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/database/boltdb/db.go:137[0m[36m >[0m loading PortainerDB | [36mfilename=[0mportainer.db
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/chisel/service.go:200[0m[36m >[0m found Chisel private key file on disk | [36mprivate-key=[0m/data/chisel/private-key.pem
+2026/11/13 18:58:09 server: Reverse tunnelling enabled
+2026/11/13 18:58:09 server: Fingerprint yjCJtfrRkDrZHT9s5KHZAg2+ggCaMfrJ2YqCzcT4Mmc=
+2026/11/13 18:58:09 server: Listening on http://0.0.0.0:8000
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/datastore/postinit/migrate_post_init.go:114[0m[36m >[0m Executing post init migration for environment 3 |
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/cmd/portainer/main.go:678[0m[36m >[0m starting Portainer | [36mbuild_number=[0m29 [36mgo_version=[0mgo1.25.11 [36mimage_tag=[0m2.39.5-linux-arm64 [36mnodejs_version=[0mv22.23.1 [36mpnpm_version=[0m10.27.0 [36mversion=[0m2.39.5 [36mwebpack_version=[0m5.105.0
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:371[0m[36m >[0m starting HTTPS server | [36mbind_address=[0m:9443
+[90m2026/11/13 06:58PM[0m [32mINF[0m [1mgithub.com/portainer/portainer/api/http/server.go:355[0m[36m >[0m starting HTTP server | [36mbind_address=[0m:9000
+
+[7/9] Banco MySQL: status e conexões
+mysql: [Warning] Using a password on the command line interface can be insecure.
++-------------------+-------+
+| Variable_name     | Value |
++-------------------+-------+
+| Threads_connected | 1     |
++-------------------+-------+
++-----------------+-------+
+| Variable_name   | Value |
++-----------------+-------+
+| Threads_running | 2     |
++-----------------+-------+
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| Connections   | 6237  |
++---------------+-------+
++----------------------+-------+
+| Variable_name        | Value |
++----------------------+-------+
+| Max_used_connections | 2     |
++----------------------+-------+
++-----------------+-------+
+| Variable_name   | Value |
++-----------------+-------+
+| max_connections | 50    |
++-----------------+-------+
+---
+mysql: [Warning] Using a password on the command line interface can be insecure.
++------+-----------------+-----------+------+---------+-------+------------------------+------------------+
+| Id   | User            | Host      | db   | Command | Time  | State                  | Info             |
++------+-----------------+-----------+------+---------+-------+------------------------+------------------+
+|    5 | event_scheduler | localhost | NULL | Daemon  | 60645 | Waiting on empty queue | NULL             |
+| 6238 | root            | localhost | NULL | Query   |     0 | init                   | SHOW PROCESSLIST |
++------+-----------------+-----------+------+---------+-------+------------------------+------------------+
+[8/9] Apache / PHP
+    PID COMMAND         %CPU %MEM   RSS CMD
+      1 apache2          0.0  0.7 28124 apache2 -DFOREGROUND
+     24 apache2          0.0  0.6 27116 apache2 -DFOREGROUND
+  33388 apache2          0.0  0.6 27100 apache2 -DFOREGROUND
+     27 apache2          0.0  0.5 23268 apache2 -DFOREGROUND
+     26 apache2          0.0  0.5 20560 apache2 -DFOREGROUND
+    207 apache2          0.0  0.5 20464 apache2 -DFOREGROUND
+     28 apache2          0.0  0.5 20348 apache2 -DFOREGROUND
+     60 apache2          0.0  0.5 20112 apache2 -DFOREGROUND
+    205 apache2          0.0  0.5 20068 apache2 -DFOREGROUND
+  15550 apache2          0.0  0.5 20052 apache2 -DFOREGROUND
+  33453 apache2          0.0  0.5 19708 apache2 -DFOREGROUND
+  35206 ps               100  0.0  2960 ps -eo pid,comm,%cpu,%mem,rss,cmd --sort
+---
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
+VirtualHost configuration:
+*:80                   servertecnico.local (/etc/apache2/conf-enabled/gtatech.conf:1)
+ServerRoot: "/etc/apache2"
+Main DocumentRoot: "/var/www/html"
+Main ErrorLog: "/var/log/apache2/error.log"
+Mutex rewrite-map: using_defaults
+Mutex default: dir="/var/run/apache2/" mechanism=default 
+Mutex mpm-accept: using_defaults
+Mutex watchdog-callback: using_defaults
+PidFile: "/var/run/apache2/apache2.pid"
+Define: DUMP_VHOSTS
+Define: DUMP_RUN_CFG
+User: name="www-data" id=33
+Group: name="www-data" id=33
+[9/9] Rede
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether 98:fe:54:35:0f:2e brd ff:ff:ff:ff:ff:ff
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DORMANT group default qlen 1000
+    link/ether 98:fe:54:35:0f:31 brd ff:ff:ff:ff:ff:ff
+4: tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc fq_codel state UNKNOWN mode DEFAULT group default qlen 500
+    link/none 
+5: br-a731de74207b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether f2:2a:a4:52:17:13 brd ff:ff:ff:ff:ff:ff
+6: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default 
+    link/ether a6:2f:70:02:14:99 brd ff:ff:ff:ff:ff:ff
+7: vethaa05aab@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP mode DEFAULT group default 
+    link/ether e2:13:46:fc:b1:9c brd ff:ff:ff:ff:ff:ff link-netnsid 0
+8: vethd40fca0@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-a731de74207b state UP mode DEFAULT group default 
+    link/ether 72:d8:d2:de:57:e7 brd ff:ff:ff:ff:ff:ff link-netnsid 1
+9: veth87970f2@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-a731de74207b state UP mode DEFAULT group default 
+    link/ether 42:48:e0:23:91:a6 brd ff:ff:ff:ff:ff:ff link-netnsid 2
+10: veth586b25f@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-a731de74207b state UP mode DEFAULT group default 
+    link/ether 5a:8e:f1:39:cb:3b brd ff:ff:ff:ff:ff:ff link-netnsid 3
+---
+wlan0     IEEE 802.11  ESSID:"MundoSENAI"  
+          Mode:Managed  Frequency:2.412 GHz  Access Point: 40:3F:8C:D0:FE:92   
+          Bit Rate=24 Mb/s   Tx-Power=31 dBm   
+          Retry short limit:7   RTS thr:off   Fragment thr:off
+          Encryption key:off
+          Power Management:on
+          Link Quality=62/70  Signal level=-48 dBm  
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:0   Missed beacon:0
+
+============================================================
+Arquivo salvo em: /servidor-web/diagnostico_pi_20261114_084854.log
+============================================================
