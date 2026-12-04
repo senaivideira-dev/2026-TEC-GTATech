@@ -155,7 +155,7 @@ Preencha `config/mail.php` ou use as variáveis `APP_URL`, `MAIL_FROM`, `SMTP_HO
 
 1. Execute `database/atualizacao_banco_4_rfid.sql` se o banco foi criado antes do módulo RFID.
 2. Abra `firmware/esp32_rfid.ino` e preencha `WIFI_SSID` e `WIFI_PASS` com os dados da sua rede.
-3. Grave o firmware no ESP32 (bibliotecas: `MFRC522` e `LiquidCrystal_I2C`).
+3. Grave o firmware no ESP32 (bibliotecas: `MFRC522` e `LiquidCrystal_I2C`)..
 4. No painel **Controle RFID** (perfil administrador), cadastre a TAG e vincule a um motorista.
 
 > O endpoint do leitor (`api-rfid`) não usa token. Use somente em rede local confiável.
